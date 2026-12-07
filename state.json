@@ -2,9 +2,9 @@
   "published": {
     "6254": {
       "route": "Одеса-Головна → Подільськ",
-      "minutes": 20,
-      "station": "Усатове"
+      "minutes": 5,
+      "station": "Чубівка"
     }
   },
-  "last_id": 25287
+  "last_id": 25289
 }
