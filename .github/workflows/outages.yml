@@ -27,6 +27,9 @@ jobs:
           REVIEW_CHAT_ID: ${{ secrets.REVIEW_CHAT_ID }}
           MODE: ${{ vars.OUTAGES_MODE || 'review' }}
           TARGET_CHANNEL: "@rozdilnianskahromada"
+          GROUP_CHAT_ID: "@RozdilnyanskaSpilnota"
+          GROUP_THREAD_ID: "13529"
+          REPOST_METHOD: ${{ vars.REPOST_METHOD || 'forwardMessage' }}
         run: python outages.py
       - name: Save state
         if: always()
