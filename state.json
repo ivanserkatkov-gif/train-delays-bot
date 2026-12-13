@@ -2,9 +2,9 @@
   "published": {
     "6202": {
       "route": "Одеса-Головна → Роздільна-1",
-      "minutes": 30,
-      "station": "Усатове"
+      "minutes": 56,
+      "station": "Дачне"
     }
   },
-  "last_id": 25800
+  "last_id": 25802
 }
