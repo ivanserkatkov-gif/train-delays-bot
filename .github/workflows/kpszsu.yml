@@ -1,0 +1,41 @@
+name: KPSZSU links forwarder
+
+on:
+  schedule:
+    - cron: "*/5 * * * *"
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+concurrency:
+  group: kpszsu
+  cancel-in-progress: false
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Forward links from kpszsu
+        env:
+          TG_BOT_TOKEN: ${{ secrets.TG_BOT_TOKEN }}
+          REVIEW_CHAT_ID: ${{ secrets.REVIEW_CHAT_ID }}
+          MODE: ${{ vars.KPSZSU_MODE || 'review' }}
+          SOURCE_CHANNEL: "kpszsu"
+          TARGET_CHANNEL: "@rozdilnianskahromada"
+          KEYWORD: "роздільн"
+        run: bash kpszsu_links.sh
+      - name: Save state
+        if: always()
+        run: |
+          git config user.name "monitor-bot"
+          git config user.email "monitor-bot@users.noreply.github.com"
+          git add state_kpszsu.json || true
+          if ! git diff --cached --quiet; then
+            git commit -m "update kpszsu state"
+            for i in 1 2 3; do
+              git pull --rebase && git push && break
+              sleep 5
+            done
+          fi
